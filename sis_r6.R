@@ -104,6 +104,7 @@ SIS <- R6::R6Class(
     likelihood  = NULL,
     prior       = NULL,
     posterior   = NULL,
+    draw_from_prior = NULL,
     
     opt = list(
       nu = 10,
@@ -141,6 +142,7 @@ SIS <- R6::R6Class(
       self$n_dim <- ncol(self$theta)
       self$likelihood <- likelihood
       self$prior <- prior
+      self$draw_from_prior <- draw_from_prior
       
       self$posterior  <- function(theta, y){
         post_prob = self$prior(theta)
@@ -349,7 +351,7 @@ SIS <- R6::R6Class(
       sds = rep(NaN, self$n_dim)
       
       for(i in 1:self$n_dim){
-        sds[i] = sqrt(sum((self$theta[,i] * self$w)^2))	
+        sds[i] = sqrt(sum((self$theta[,i] - mus[i])^2 * self$w))
       }
       
       return(sds)
