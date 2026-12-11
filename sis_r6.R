@@ -148,7 +148,7 @@ SIS <- R6::R6Class(
         post_prob = self$prior(theta)
         non_zero_inds = which(post_prob > 0)
         
-        if(!is.null(self$y)){
+        if(!is.null(y)){
           for(i in 1:nrow(y)){
             post_prob[non_zero_inds] = 
               post_prob[non_zero_inds] * 
