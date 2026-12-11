@@ -7,9 +7,6 @@
 # it is under-represented in the posterior approximation. Dunno.
 #
 
-setwd("~/Desktop/GITRepositories/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 # This is from:
 # https://beanmachine.org/docs/overview/tutorials/Neals_funnel/NealsFunnel/
 funnel = function(x, y){

@@ -3,8 +3,6 @@
 #   y ~ normal(mu, 1.0)
 #
 
-source("sis_r6.R")
-
 gen_theta = cbind(c(4))
 N = 100
 y = cbind(rnorm(N, gen_theta[,1], 1))

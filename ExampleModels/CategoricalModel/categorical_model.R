@@ -11,8 +11,6 @@
 # A Stan program is supplied for testing the convergence of the
 # algorithm to the correct posterior.
 
-source("sis_r6.R")
-
 #### FUNCTIONS #####
 
 # Dirichlet PDF and RNG from:

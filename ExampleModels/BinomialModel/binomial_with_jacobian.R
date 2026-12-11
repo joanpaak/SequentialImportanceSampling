@@ -8,9 +8,6 @@
 # the non-linear transformation of theta.
 # 
 #
-setwd("~/Desktop/Current Projects/SIS_REPO/")
-
-source("sis_r6.R")
 
 y = c(1, 1, 1)
 n = length(y)

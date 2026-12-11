@@ -35,9 +35,6 @@
 #      load.
 #
 
-setwd("~/Desktop/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 set.seed(1312)
 
 draw_from_prior = function(n){

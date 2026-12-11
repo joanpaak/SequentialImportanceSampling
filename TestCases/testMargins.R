@@ -3,9 +3,6 @@
 # means and standard deviations of the weighted posterior
 #
 
-setwd("~/Desktop/GITRepositories/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 sis_1 = SIS$new(
   draw_from_prior = function(n){
     return(cbind(rnorm(n, 0, 1)))

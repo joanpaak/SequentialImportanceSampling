@@ -5,9 +5,6 @@
 # reasonably close to zero.
 #
 
-setwd("~/Desktop/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 # INPUT
 #  theta : monte carlo sample
 #  target : a function for calculating the target density

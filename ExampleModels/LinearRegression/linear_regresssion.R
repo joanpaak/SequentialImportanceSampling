@@ -5,8 +5,6 @@
 # theta[2] ~ normal(0, 10)
 # theta[3] ~ gamma(3, 1)
 
-source("sis_r6.R")
-
 gen_theta = c(0, 1, 1)
 N = 100
 y = matrix(NaN, ncol = 2, nrow = N)

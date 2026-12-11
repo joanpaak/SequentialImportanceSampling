@@ -13,9 +13,6 @@
 # likelihood nor prior is used.
 #
 
-setwd("~/Desktop/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 sis = SIS$new(
   draw_from_prior = function(n){
     cbind(runif(n, -20, 20))
