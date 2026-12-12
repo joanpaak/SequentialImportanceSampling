@@ -37,6 +37,16 @@ theta = sis$get_iid_sample()
 
 x11()
 par(mfrow = c(1, 3))
-hist(theta[,1]); abline(v = gen_theta[1])
-hist(theta[,2]); abline(v = gen_theta[2])
-hist(theta[,3]); abline(v = gen_theta[2])
+par(mar = c(5.1, 4.1, 6.1, 2.1))
+hist(theta[,1], bty = "l", xlab = "Intercept", ylab = "Density",
+     main = "")
+abline(v = gen_theta[1], col = "red", lwd = 2)
+
+hist(theta[,2], bty = "l", xlab = "Slope", ylab = "Density",
+     main = "")
+abline(v = gen_theta[2], col = "red", lwd = 2)
+mtext("Generating values (red line) against posterior draws.", line = 3, cex = 1.5)
+
+hist(theta[,3], bty = "l", xlab = "Sigma", ylab = "Density",
+     main = "")
+abline(v = gen_theta[2], col = "red", lwd = 2)
