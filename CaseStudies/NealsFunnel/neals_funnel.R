@@ -1,11 +1,7 @@
 #
 # Neal's infamous funnel. How does the SIS algorithm do? 
 # Well, it does not completely capture the funnel, as one might expect.
-# From the second marginal distribution (y_coord) one can see that the 
-# samples are biased towards the "open end" of the funnel. Probably
-# the proposals don't hit the thinner end of the funnel and as a consequence
-# it is under-represented in the posterior approximation. Dunno.
-#
+
 
 # This is from:
 # https://beanmachine.org/docs/overview/tutorials/Neals_funnel/NealsFunnel/
@@ -52,11 +48,16 @@ sis$add_observation(0,
 
 theta = sis$get_iid_sample()
 
+x11()
+par(mfrow = c(1,3))
+par(mar = c(5.1, 4.1, 6.1, 2.1))
+
 contour(y_coord, x_coord, p, levels = seq(0, 0.1, 0.00005))
 points(theta[1:1000,2], theta[1:1000,1], col = rgb(1, 0, 0, .3))
 
 plot(x_coord, colSums(p) / sum(colSums(p)) / diff(x_coord[1:2]), type = "l")
 points(density(theta[,1]), type = "l", col = "red")
+mtext("Black = true, red = estimate", 3, cex = 1.5, line = 1)
 
 plot(y_coord, rowSums(p) / sum(rowSums(p)) / diff(y_coord[1:2]), type = "l")
 points(density(theta[,2]), type = "l", col = "red")
