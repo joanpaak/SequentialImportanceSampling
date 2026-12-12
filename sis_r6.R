@@ -272,7 +272,7 @@ SIS <- R6::R6Class(
           for(j in 1:self$opt$n_rejuvenation_steps){
             self$do_rejuvenation()
           }
-          lh = self$likelihood(y, self$theta)^(1/self$opt$k)
+          lh = self$likelihood(y, self$theta)
         }
       }
     },
