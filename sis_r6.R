@@ -104,7 +104,8 @@ SIS <- R6::R6Class(
     likelihood  = NULL,
     prior       = NULL,
     posterior   = NULL,
-    draw_from_prior = NULL,
+    posterior_tempered = NULL,
+    draw_from_prior    = NULL,
     
     opt = list(
       nu = 10,
@@ -157,6 +158,26 @@ SIS <- R6::R6Class(
         }
         
         return(post_prob)
+      }
+
+      # This computes posterior probability density when the 
+      # LAST observation is tempered, i.e. its likelihood 
+      # is L(y, theta)^(j/k) 
+      self$posterior_tempered <- function(theta, y, j, k){
+        n = nrow(y)
+        p = rep(NaN, nrow(theta))
+        
+        if(is.null(n)){
+          p = self$posterior(theta, NULL)
+        } else if(n == 1){
+          p = self$posterior(theta, NULL) * 
+            self$likelihood(y[1,,drop=FALSE], theta)^(j/k)
+        } else {
+          p = self$posterior(theta, y[1:(n-1),,drop=FALSE]) * 
+            self$likelihood(y[n,,drop=FALSE], theta)^(j/k)
+        }
+        
+        return(p)
       }
       
       self$w <- rep(1.0 / self$n_particles, self$n_particles)
@@ -270,7 +291,7 @@ SIS <- R6::R6Class(
         
         if(n_eff < self$opt$rejuvenation_limit | force_rejuvenation){
           for(j in 1:self$opt$n_rejuvenation_steps){
-            self$do_rejuvenation()
+            self$do_rejuvenation(i, self$opt$k)
           }
           lh = self$likelihood(y, self$theta)
         }
@@ -284,7 +305,7 @@ SIS <- R6::R6Class(
     # Metropolis-Hastings kernel.
     # 
     # The internal data matrix is used when calculating acceptance proposals.
-    do_rejuvenation = function(){
+    do_rejuvenation = function(j = 1, k = 1){
       # TODO: Implement stratified rejuvenation?
       rs_inds = sample(1:self$n_particles, self$n_particles, TRUE, self$w)
       theta_rs = self$theta[rs_inds,,drop = FALSE]
@@ -304,8 +325,10 @@ SIS <- R6::R6Class(
       p_prop = rep(NaN, self$n_particles)
       mh_ratio = rep(NaN, self$n_particles)
       
-      p_curr = self$posterior(theta_rs[,,drop=FALSE], self$y[,,drop=FALSE])
-      p_prop = self$posterior(theta_prop[,,drop=FALSE], self$y[,,drop=FALSE])
+      p_curr = self$posterior_tempered(
+        theta_rs[,,drop=FALSE], self$y[,,drop=FALSE], j, k)
+      p_prop = self$posterior_tempered(
+        theta_prop[,,drop=FALSE], self$y[,,drop=FALSE], j, k)
       
       for(i in 1:self$n_particles){
         # NOTE TO SELF: Remember that this is not the MH-kernel but
