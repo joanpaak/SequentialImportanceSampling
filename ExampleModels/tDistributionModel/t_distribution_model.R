@@ -9,9 +9,6 @@
 # posterior is often bi-modal.
 # 
 
-setwd("~/Desktop/SequentialImportanceSampling/")
-source("sis_r6.R")
-
 draw_from_prior = function(n){
   return(cbind(rt(n, 1) * 10))
 }
@@ -43,6 +40,8 @@ d_theta = 0.01
 grid_x = seq(min(theta), max(theta), d_theta)
 grid_y = sis$posterior(cbind(grid_x), y)
 
-hist(theta, prob = TRUE, breaks = 40)
-points(grid_x, (grid_y / sum(grid_y)) / d_theta, type = "l")
+hist(theta, prob = TRUE, breaks = 40, 
+     main = "Posterior draws and \n grid estimate", xlab = expression(mu))
+points(grid_x, (grid_y / sum(grid_y)) / d_theta, type = "l", 
+       col = "red", lwd = 2)
 

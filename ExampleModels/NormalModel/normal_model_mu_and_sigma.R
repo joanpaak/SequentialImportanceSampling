@@ -32,7 +32,9 @@ for(i in 1:N){
 
 x11()
 theta = sis$get_iid_sample()
-plot(theta)
+plot(theta, xlab = expression(mu), ylab = expression(sigma),
+     bty = "l", main = "Posterior draws")
+grid()
 
 # Compare with grid approximation
 delta_x = 0.01
@@ -49,8 +51,10 @@ grid_y = grid_y / sum(grid_y) / delta_x
 
 x11()
 par(mfrow = c(1, 2))
-hist(theta[,1], prob = TRUE)
-points(grid_mu, colSums(grid_y) , type = "l")
+hist(theta[,1], prob = TRUE,
+     main = "Posterior draws \nagainst grid estimate", xlab = expression(mu))
+points(grid_mu, colSums(grid_y) , type = "l", col = "red", lwd = 2)
 
-hist(theta[,2], prob = TRUE)
-points(grid_sigma, rowSums(grid_y) , type = "l")
+hist(theta[,2], prob = TRUE,
+     main = "Posterior draws \nagainst grid estimate", xlab = expression(sigma))
+points(grid_sigma, rowSums(grid_y) , type = "l", col = "red", lwd = 2)

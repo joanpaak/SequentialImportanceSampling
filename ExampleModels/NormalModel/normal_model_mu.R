@@ -33,12 +33,13 @@ for(i in 1:N){
 theta = sis$get_iid_sample()
 hist(theta, prob = TRUE)
 
-# Compare with grid approximation
+# Compare with grid approximation,
 delta_x = 0.01
 grid_x = seq(min(theta[,1]), max(theta[,1]), delta_x)
 grid_y = sis$posterior(cbind(grid_x), y)
 grid_y = grid_y / sum(grid_y) / delta_x
 
-hist(sis$get_iid_sample(), prob = TRUE)
-points(grid_x, grid_y , type = "l")
+hist(sis$get_iid_sample(), prob = TRUE,
+     main = "Posterior draws \nagainst grid estimate", xlab = expression(mu))
+points(grid_x, grid_y , type = "l", lwd = 2, col  = "red")
 
