@@ -68,7 +68,9 @@ transformToUnitVector = function(y){
 # a vector on the unconstrained scale.
 inverse_transform = function(x){
   k = length(x) - 1
-  x_ = qlogis(cumsum(x))[1:k]
+  q = cumsum(x)
+  q = q / q[k+1]
+  x_ = qlogis(q)[1:k]
   
   return(c(x_[1], log(x_[2:k] - x_[1:(k-1)])))
 }
