@@ -170,11 +170,21 @@ SIS <- R6::R6Class(
         if(is.null(n)){
           p = self$posterior(theta, NULL)
         } else if(n == 1){
-          p = self$posterior(theta, NULL) * 
-            self$likelihood(y[1,,drop=FALSE], theta)^(j/k)
+          p = self$posterior(theta, NULL)
+          non_zero_inds = which(p > 0)
+          lh = rep(0, length(p))
+          lh[non_zero_inds] = 
+            self$likelihood(y[1,,drop=FALSE], 
+                            theta[non_zero_inds,,drop=FALSE])^(j/k)
+          p[non_zero_inds] = non_zero_inds[non_zero_inds] * lh[non_zero_inds]
         } else {
-          p = self$posterior(theta, y[1:(n-1),,drop=FALSE]) * 
-            self$likelihood(y[n,,drop=FALSE], theta)^(j/k)
+          p = self$posterior(theta, y[1:(n-1),,drop=FALSE])
+          non_zero_inds = which(p > 0)
+          lh = rep(0, length(p))
+          lh[non_zero_inds] = 
+            self$likelihood(y[n,,drop=FALSE], 
+                            theta[non_zero_inds,,drop=FALSE])^(j/k)
+          p[non_zero_inds] = p[non_zero_inds] * lh[non_zero_inds]
         }
         
         return(p)
