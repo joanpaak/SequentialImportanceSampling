@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>SIS documentation</title>
+</head>
+
+<style>
+    :root {
+        font-size: 20px;
+    }
+
+    body {
+        margin-left: 8%;
+        margin-right: 8%;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    td,
+    th {
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        text-align: center;
+        font-weight: 100;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 100;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    p{
+        hyphens: auto;
+    }
+
+    p,
+    td,
+    th {
+        font-size: 1rem;
+        text-align: justify;
+    }
+
+    footer {
+        margin-top: 3%;
+        margin-bottom: 3%;
+        text-align: center;
+    }
+
+    table {
+        border-collapse: collapse;
+        margin: 0 5%;
+    }
+
+    th,
+    td {
+        padding: 0 10px;
+        alignment-baseline: baseline;
+    }
+
+    th {
+        font-weight: 100;
+        text-align: left;
+        border-bottom: 1px solid black;
+        hyphens: auto;
+    }
+
+    th:first-child {
+        text-align: right;
+        hyphens: none;
+    }
+
+    td:nth-child(odd) {
+        text-align: right;
+    }
+
+    .divider {
+        text-align: center;
+        font-size: 3rem;
+    }
+</style>
+
+<body>
+    <h1>Documentation for sis_r6.R</h1>
+
+    <p>This document details the inner workings of the SIS object.</p>
+
+    <h2>Methods</h2>
+
+    <p>Methods before the divider (∾) are the ones you'll be using in your day-to-day work. Methods after the divider
+        are mainly for internal use, debugging or for other special occasions.</p>
+
+    <h3>initialize(draw_from_prior, prior, likelihood, n_particles, opt = NULL)</h3>
+
+    <p>For initializing the SIS object you need three functions and the number of particles.</p>
+
+    <table>
+        <tr>
+            <th>Argument</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>draw_from_prior(n)</td>
+            <td>Function. The argument n is the number of samples. Returns a matrix with draws from the prior, each
+                column corresponding to a parameter.</td>
+        </tr>
+        <tr>
+            <td>prior(theta)</td>
+            <td>Function. The argument is a matrix of draws, columns corresponding to parameters. Retuns a vector of
+                prior probabilities for the draws.</td>
+        </tr>
+        <tr>
+            <td>likelihood(y, theta)</td>
+            <td>Function. Argument y is a single observation, a matrix with one row and as many columns as there are
+                dimensions in one data point. Argument theta is a matrix of draws, parameters on columns. Returns a
+                vector likelihoods. </td>
+        </tr>
+        <tr>
+            <td>n_particles</td>
+            <td>Integer, the number of particles (draws) to use.</td>
+        </tr>
+        <tr>
+            <td>opt</td>
+            <td>List of options. See the section Options below.</td>
+        </tr>
+        </table> 
+        
+        <p>Options:</p>
+            <table>
+                <tr>
+                    <th>Option</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>k</td>
+                    <td>Integer. Number of tempering steps.</td>
+                </tr>
+                <tr>
+                    <td>rejuvenation_limit</td>
+                    <td>Number between 0 and 1. Proportional effective sample size under which rejuvenation is
+                        performed.</td>
+                </tr>
+                <tr>
+                    <td>tempering_limit</td>
+                    <td>Number between 0 and 1. Proportion of n_particles, if effective sample size drops below this,
+                        the current observation is added by using tempering.</td>
+                </tr>
+                <tr>
+                    <td>auto_adjust_k</td>
+                    <td>Boolean. If TRUE, we try to find suitble value for k by iterating over possible values. When
+                        (proportional) effective sample size no longer drops below tempering limit, the k is accepted..
+                    </td>
+                </tr>
+                <tr>
+                    <td>min_k</td>
+                    <td>Minimum value for k.</td>
+                </tr>
+                <tr>
+                    <td>max_k</td>
+                    <td>Maximum value for k.</td>
+                </tr>
+                <tr>
+                    <td>n_rejuvenation_steps</td>
+                    <td>Integer, if effective sample size is reached, how many Metropolis moves are performed.</td>
+                </tr>
+
+            </table>
+
+            <h3>add_observation(y, force_tempering = FALSE, force_rejuvenation = FALSE)</h3>
+
+            <p>Your primary interface for, well, adding observations. Note that they, ineed, are added one-by-one, or
+                one
+                "row" at a time.</p>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector), a single observation, a matrix with one row and as many columns as there
+                        are
+                        dimensions in one data point.</td>
+                </tr>
+                <tr>
+                    <td>force_tempering</td>
+                    <td>Boolean, should tempering be done even if the limit for it would not be reached.</td>
+                </tr>
+                <tr>
+                    <td>force_rejuvenation</td>
+                    <td>Boolean, should rejuvenation be done even if the limit for it would not be reached.</td>
+                </tr>
+            </table>
+
+            <h3>get_marginal_mus()</h3>
+
+            <p>Returns the marginal means of the current prior or posterior as a vector.</p>
+
+            <h3>get_marginal_sds()</h3>
+
+            <p>Returns the marginal standard deviations of the current prior or posterior as a vector.</p>
+
+            <h3>get_iid_sample()</h3>
+
+            <p>Samples an IID sample from the current approximation using current weights. Returns the draws as a
+                matrix,
+                columns corresponding to parameters. Size of sample is the same as n_particles.</p>
+
+            <div class="divider">∾</div>
+
+            <h3>posterior(theta, y)</h3>
+
+            <p>Posterior density at points in draws matrix theta and matrix of observations y.  Uses the internal user-supplied prior distribution. </p>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>theta</td>
+                    <td>Matrix of draws. Columns correspond to parametrs.</td>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector) of observations. Rows correspond to single observations.</td>
+                </tr>
+            </table>
+
+            <h3>posterior_tempered(theta, y, j, k)</h3>
+
+            <p>Posterior density at points in draws matrix theta and matrix of observations y. Likelihood for last observation is tempered: L(y, theta)^(j/k). Uses the internal user-supplied prior distribution. </p>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>theta</td>
+                    <td>Matrix of draws. Columns correspond to parametrs.</td>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector) of observations. Rows correspond to single observations.</td>
+                </tr>
+                                <tr>
+                    <td>j</td>
+                    <td>Integer. Numerator in L(y | theta)^(j/k) </td>
+                </tr>
+                <tr>
+                    <td>k</td>
+                    <td>Integer. Denumerator in L(y | theta)^(j/k).</td>
+                </tr>
+            </table>
+
+            <h3>get_updated_weights(y, k=1)</h3>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector), a single observation, a matrix with one row and as many columns as there
+                        are
+                        dimensions in one data point.</td>
+                </tr>
+                <tr>
+                    <td>k</td>
+                    <td>Integer, the temperature parameter for tempering. Usually k &gt; 1 which flattens the
+                        likelihood.
+                    </td>
+                </tr>
+            </table>
+
+            <p>Returns a list with attributes:</p>
+
+            <table>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>w_updated</td>
+                    <td>Vector of updated weights.</td>
+                </tr>
+                <tr>
+                    <td>n_eff</td>
+                    <td>Number between 0 and 1. Proportional effective sample size. (Proportional to n_particles).</td>
+                </tr>
+            </table>
+
+            <h3>adjust_k(y)</h3>
+
+            <p>Tries to find the value of k that flattens the likelihood so that effective sample size does not dip too much.</p>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector), a single observation, a matrix with one row and as many columns as there
+                        are
+                        dimensions in one data point.</td>
+                </tr>
+            </table>
+
+            <p>Returns the optimal value of k, or maximum allowed value if the search space is exhausted without satisfying the termination criterion.</p>
+
+            <h3>do_tempering(y, force_rejuvenation = FALSE)</h3>
+
+            <p><b>NOTE:</b> does not add the observation, y, to the internal data matrix! You should always add observations by using the add_observation-method, unless you take care of updating the internal data matrix yourself!</p>
+
+            <p>Updates internal weights, self$w, by flattening the likelihood (value in opt$k is used) and applying it k times. Particle set is rejuvenated if effective sample size gets too low or if the 2nd argument is TRUE.</p>
+
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td>Matrix (or row vector), a single observation, a matrix with one row and as many columns as there
+                        are
+                        dimensions in one data point.</td>
+                </tr>
+                <tr>
+                    <td>force_rejuvenation</td>
+                    <td>Boolean. Should rejuvenation be performed regardless of effective sample size.</td>
+                </tr>
+            </table>
+
+            <h3>do_rejuvenation(j = 1, k = 1)</h3>
+
+            <p>Rejuvenates the particle set by first resampling draws using the current weights, then creates proposals from a t-tdistribution centred on the current posterior and accepts the proposals probabilisitically.</p>
+
+            <p>If rejuvenation is done in midst of tempering, the last likelihood is flattened and is L(y | theta)^(j/k)</p>
+
+            
+            <table>
+                <tr>
+                    <th>Argument</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>j</td>
+                    <td>Integer. Numerator in L(y | theta)^(j/k) </td>
+                </tr>
+                <tr>
+                    <td>k</td>
+                    <td>Integer. Denumerator in L(y | theta)^(j/k).</td>
+                </tr>
+            </table>
+</body>
+<footer>&copy; Joni Pääkkö</footer>
+
+</html>

@@ -1,63 +1,6 @@
 # R6 class for sequential importance sampling with optional rejuvenation steps
 # and tempering.
 #
-# CALLING THE CONSTRUCTOR
-#
-# MANDATORY INPUTS:
-# draw_from_prior : function with one parameter n, should return a matrix of 
-#                   draws from the prior with parameters on columns.
-# prior           : function for calculating the prior probability density for 
-#                   a matrix of draws from the prior. Should return a vector 
-#                   containing p(theta) for each row of the supplied matrix of 
-#                   draws.
-# likelihood      : function for calculating likelihood of a single observation 
-#                   given a matrix of draws from the posterior. Should return a 
-#                   vector containing p(y|theta) for each row of the supplied 
-#                   matrix of draws.
-# n_particles     : integer, the number of particles to use.
-#
-# OPTIONAL INPUTS:
-# opt             : List of options to set. The settable options are:
-# opt$nu          : nu-parameter of the t-distribution that's used for
-#                   generating proposals
-# opt$k           : integer, a pre-set number of tempering steps.
-# opt$auto_adjust_k : boolean, should k be adjusted automatically.
-# opt$min_k         : integer, minimum number of tempering steps if 
-#                     auto-adjusting is used.
-# opt$max_k         : integer, maximum number of tempering steps if 
-#                     auto-adjusting is used.
-# opt$rejuvenation_limit : number between 0 and 1. If n_eff/n_particles falls 
-#                          below this, a rejuvenation step is performed.
-# opt$tempering_limit  : number between 0 and 1. if n_eff/n_particles falls  
-#                        below this, the observation is added with tempering.
-# opt$logging          : boolean, should logging be done. 
-# opt$n_rejuvenation_steps : How many times the rejuvenation step is performed. 
-#
-# METHODS
-# 
-# add_observation(y) : adds a single new observation. If your observations are vectors, 
-#                      e.g. in linear regression observation pairs, each row of y
-#                      should correspond to a single observation. Set the optional argument
-#                      force_tempering to TRUE if you want to... force tempering!
-#                      Set the optional argument force_rejucenation to... you guessed it.
-#                      Adds the observation to an internal data matrix that's referenced 
-#                      during rejuvenation.
-# get_iid_sample()   : samples from the current posterior using the current weights
-# get_marginal_mus() : returns marginal means calculated using current weights
-# get_marginal_sds() : returns marginal sds calculated using current weights
-#
-# The following methods are typically used internally but can 
-# be useful for debugging or otherwise:
-# do_rejuvenation()   : resamples using multinomial resampling, generates 
-#                       proposals and accepts them according to their posterior 
-#                       probability.
-# do_tempering(y) : Same as add_observation but with tempering. NOTE: 
-#                   DOES NOT ADD THE OBSERVATION TO THE INTERNAL DATA MATRIX
-#                   THAT IS USED FOR CALCULATING ACCEPTANCE PROBABILITIES.
-#                   Use add_observation with the argument force_tempering = 
-#                   TRUE if you want to make sure tempering is used.
-# posterior(theta, y) : calculation of posterior probabilities. 
-#
 # EXAMPLE:
 # Gaussian model with known variance...
 #
