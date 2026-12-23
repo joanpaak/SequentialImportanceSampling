@@ -39,39 +39,43 @@ This folder contains two models.
 
 The first model with known variance is...
 
-y \~ normal(mu, 1.0)
-
-mu \~ normal(0, 10)
+```
+y ~ normal(mu, 1.0)
+mu ~ normal(0, 10)
+```
 
 ...and in the second model both mu and sigma are assumed to be unknown:
 
-y \~ normal(mu, sigma)
-
-mu \~ normal(0, 10)
-
-sigma \~ gamma(3, 1)
+```
+y ~ normal(mu, sigma)
+mu ~ normal(0, 10)
+sigma ~ gamma(3, 1)
+```
 
 ### Linear regression
 
 Standard linear regression with gaussian errors.
 
-y \~ normal(a + bx, sigma)
-
-a \~ normal(0, 10)
-
-b \~ normal(0, 10)
-
-sigma \~ gamma(3, 1)
+```
+y ~ normal(a + bx, sigma)
+a ~ normal(0, 10)
+b ~ normal(0, 10)
+sigma ~ gamma(3, 1)
+```
 
 ### Binomial model
 
 This example is crafted as an example of how to include Jacobian adjustments to your model. The model in itself is a simple binomial model in which...
 
-y \~ Binomial(theta)
+```
+y ~ Binomial(theta)
+```
 
 ...but the catch is that theta is non-linearly transformed such that
 
-plogis(theta) \~ Beta(3, 3)
+```
+plogis(theta) ~ Beta(3, 3)
+```
 
 In order for the algorithm to converge to the correct posterior, the Jacobian has to be included in the model.
 
@@ -81,10 +85,35 @@ This example demonstrates non-linear transformations and how to apply Jacobian a
 
 The model is...
 
-y \~ categorical(phi)
-
-phi \~ dirichlet(3, 4, 5)
+```
+y ~ categorical(phi)
+phi ~ dirichlet(3, 4, 5)
+```
 
 Because during the rejuvenation step proposals are drawn from a multidimensional normal distribution, it is almost certain that none of the proposals are unit simplexes, and so the prior probability of each proposal would by default be zero. 
 
+#### However...
+
+...it is of course possible to give priors for the unconstrained parameters and just use the unit simplex transformation only during likelihood calculation. This is demonstrated in the example called CategoricalModelWoJacobian
+
+## Probit regression
+
+Standard no-questions-asked probit regression:
+
+```
+y ~ Bernoulli(Phi(a + bx))
+a ~ Normal(0, 5)
+b ~ Normal(0, 5)
+```
+
+## Psychometric function
+
+A standard power-law-style three-parameter psychometric function.
+
+```
+y ~ Bernoulli(Phi(criterion + (x/sigma)^beta))
+criterion ~ Normal(-1, 1)
+sigma ~ Gamma(2, 0.5)
+beta ~ Gamma(3, 3)
+```
 
