@@ -3,7 +3,8 @@
 # This example demonstrates a situation in which transformations
 # are necessary for the rejuvenation step: it is almost certain that
 # no proper unit simplexes are sampled. This, of course, requires
-# the Jacobian of the transformation to be taken into account.
+# the Jacobian of the transformation to be taken into account because
+# these transformed values are hiven a prior.
 #
 # Note that the functions for the transformations are not the most 
 # efficient, focus is more on clarity.
