@@ -1,18 +1,18 @@
-#
-# y ~ Bernoulli(Phi(a + bx))
-# a ~ Normal(0, 5)
-# b ~ Normal(0, 5)
+# y ~ Bernoulli(Phi(criterion + (x/sigma)^beta))
+# criterion ~ Normal(-1, 1)
+# sigma ~ Gamma(2, 0.5)
+# beta ~ Gamma(3, 3)
 
 draw_from_prior = function(n){
   cbind(
-    rnorm(n, -2, 5),
+    rnorm(n, -1, 1),
     rgamma(n, 2, 0.5),
     rgamma(n, 3, 3)
   )
 }
 
 prior = function(theta){
-  dnorm(theta[,1], -2, 5) * dgamma(theta[,2], 2, 0.5) * 
+  dnorm(theta[,1], -1, 1) * dgamma(theta[,2], 2, 0.5) * 
     dgamma(theta[,3], 3, 3)
 }
 
