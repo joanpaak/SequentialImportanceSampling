@@ -127,3 +127,18 @@ mu_i ~ normal(mu_group, sigma_group)
 mu_group ~ normal(0, 1)
 sigma_group ~ gamma(3, 1)
 ```
+## Bivariate probit
+
+Bivariate probit in which the excpected values are linked
+by including interactions in the regression equations:
+
+```
+q_1 = a_1 + b_1 * x_1 + i_1 + x_2  + i_3 * x_1 * x_2
+q_2 = a_2 + b_2 * x_2 + i_2 + x_1  + i_3 * x_1 * x_2
+
+r_1 ~ Bernoulli(Phi(q_1))
+r_2 ~ Bernoulli(Phi(q_2))
+```
+
+Correlation of the bivariate normal distribution is not
+modeled.
