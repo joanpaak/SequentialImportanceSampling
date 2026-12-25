@@ -116,4 +116,14 @@ criterion ~ Normal(-1, 1)
 sigma ~ Gamma(2, 0.5)
 beta ~ Gamma(3, 3)
 ```
+## Simple Gaussian hierarchical model
 
+A simple hierarhical model in which each observation comes from
+normal distribution with it's associated groups mean and variance 1.0:
+
+```
+y_ij ~ normal(mu_i, 1.0)
+mu_i ~ normal(mu_group, sigma_group)
+mu_group ~ normal(0, 1)
+sigma_group ~ gamma(3, 1)
+```
