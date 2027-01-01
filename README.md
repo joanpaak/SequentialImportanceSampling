@@ -129,6 +129,8 @@ sigma_group ~ gamma(3, 1)
 ```
 ## Bivariate probit
 
+### ```bivar_probit_wo_rho.R```
+
 Bivariate probit in which the excpected values are linked
 by including interactions in the regression equations:
 
@@ -142,3 +144,7 @@ r_2 ~ Bernoulli(Phi(q_2))
 
 Correlation of the bivariate normal distribution is not
 modeled.
+
+### ```bivar_probit_std.R```
+
+Bivariate probit in which both interactions in the predictors (see description for ```bivar_probit_wo_rho.R``` above) are modeled as well as correlation in the noise distribution. Uses the package ```pbivnorm``` for evaluating the bivariate normal CDF's.
